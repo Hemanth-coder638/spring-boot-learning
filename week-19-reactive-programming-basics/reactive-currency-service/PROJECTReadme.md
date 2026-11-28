@@ -45,14 +45,21 @@ The following diagram shows the request flow and where reactive/non-blocking bou
 
 ```mermaid
 graph LR
-    A[Browser / Client] -->|HTTP POST /api/currency/convert| B[WebFlux Controller]
-    B -->|Mono<ConvertResponse>| C[CurrencyService]
-    C -->|Mono<BigDecimal>| D[CurrencyClient<br/>(WebClient)]
-    D -->|HTTP GET /latest| E(Frankfurter API)
-    C -->|Mono<CurrencyHistory>| F[CurrencyRepository<br/>(R2DBC)]
-    F -->|SQL INSERT| G[(PostgreSQL DB)]
-    C -->|Mono<ConvertResponse>| B
-    B -->|HTTP 200 JSON| A
+    A["Browser / Client"] -->|"HTTP POST /api/currency/convert"| B["WebFlux Controller"]
+
+    B -->|"Mono ConvertResponse"| C["CurrencyService"]
+
+    C -->|"Mono BigDecimal"| D["CurrencyClient (WebClient)"]
+
+    D -->|"HTTP GET /latest"| E["Frankfurter API"]
+
+    C -->|"Mono CurrencyHistory"| F["CurrencyRepository (R2DBC)"]
+
+    F -->|"SQL INSERT"| G[("PostgreSQL Database")]
+
+    C -->|"Mono ConvertResponse"| B
+
+    B -->|"HTTP 200 JSON"| A
 ```
 
 - **Browser/Client:** Initiates requests (e.g. using curl or Postman).
