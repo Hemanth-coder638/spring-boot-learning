@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: reactive-currency-service
+
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/reactive_currency_db
+    username: postgres
+    password: 7878
+
+  sql:
+    init:
+      mode: always
+      schema-loactions: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+server:
+  port: 7080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

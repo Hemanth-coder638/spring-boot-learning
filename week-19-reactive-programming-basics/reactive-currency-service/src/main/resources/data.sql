@@ -1,0 +1,1 @@
+TRUNCATE TABLE currency_history RESTART IDENTITY;
